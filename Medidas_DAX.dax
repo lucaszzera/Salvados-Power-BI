@@ -1,0 +1,13 @@
+-- Salvados360 | Medidas DAX
+-- Medidas já incorporadas ao modelo semântico.
+
+Qtde Veículos = COUNTROWS('Base_Veiculos')
+Valor FIPE Total = SUM('Base_Veiculos'[Valor FIPE (R$)])
+Valor Venda Total = SUM('Base_Veiculos'[Valor Venda Leilão (R$)])
+Custo Pátio Total = SUM('Base_Veiculos'[Custo Pátio (R$)])
+Custo Guincho/Logística Total = SUM('Base_Veiculos'[Custo Guincho/Logística (R$)])
+Custo Operacional Total = SUM('Base_Veiculos'[Custo Total (R$)])
+Recuperação Líquida (R$) = [Valor Venda Total] - [Custo Operacional Total]
+Taxa Recuperação Líquida = DIVIDE([Recuperação Líquida (R$)], [Valor FIPE Total])
+Giro Médio (dias) = AVERAGE('Base_Veiculos'[Dias em Pátio])
+Custo Médio de Pátio por Veículo = DIVIDE([Custo Pátio Total], [Qtde Veículos])
